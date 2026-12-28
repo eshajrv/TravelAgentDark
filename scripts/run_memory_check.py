@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 if __name__ == '__main__':
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     command = [sys.executable, str(root / 'run_night.py'), '--memory-module', 'memory',
                '--llm', '--payment-mode', 'mock', '--nights', '1', '2',
                '--run-id', 'cognee-check', '--output-dir', str(root / 'output' / 'cognee-check')]

@@ -23,4 +23,4 @@ Failure tests cover crash recovery immediately after booking, trace-write retry 
 
 This checkout currently has no configured `LLM_API_KEY`/`OPENAI_API_KEY`, `LLM_MODEL`, or `LINK_MERCHANT_URL`, and `link-cli` is not installed. Therefore live trip extraction, Cognee learning/recall, LLM timing, and Link login/approval/credential retrieval were not run. No real flight purchase or refund was attempted.
 
-Follow ENGINE.md after configuring local services. Use `--llm` with Esha's prose lessons; the offline deterministic baseline does not interpret prose. Only one Cognee script may run at a time. The runner handles setup and must not be launched alongside the standalone memory or live smoke scripts.
+Follow [engine.md](engine.md) after configuring local services. Use `--llm` with Esha's prose lessons; the offline deterministic baseline does not interpret prose. Only one Cognee script may run at a time. The runner handles setup and must not be launched alongside the standalone memory or live smoke scripts.

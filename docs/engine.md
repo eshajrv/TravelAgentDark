@@ -27,7 +27,7 @@ Optional additive handoffs are implemented: `configure_run(run_id, output_dir)` 
 
 The runner alone owns `output_dir/night_N.json`. Memory uses `output_dir/.memory/traces_N.json`, `hindsight_N.json`, and `lessons.json`. Trace retries deduplicate by night/tick/trip; a crash after Cognee accepts a write but before the local acknowledgement can still redeliver that external write. Aman's current `slack_messages`/`emails` and Esha's older `slack`/`email` input keys are both accepted. Tick 0 is 22:00 Pacific in the engine, memory, and dashboard.
 
-**Only run one Cognee script at a time.** Do not run `memory.py`, `try_memory.py`, the native runner or the live preflight concurrently.
+**Only run one Cognee script at a time.** Do not run `memory.py`, `scripts/run_memory_check.py`, the native runner or the live preflight concurrently.
 
 ## Native Cognee and decision LLM
 

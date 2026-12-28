@@ -1,4 +1,5 @@
 import asyncio
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -17,6 +18,7 @@ class IntegrationFixTests(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory(); self.path=Path(self.tmp.name)
         self.state=State(self.path/'state.db','test');self.memory=DemoMemory(self.state)
     def tearDown(self):self.state.close();self.tmp.cleanup()
+    @unittest.skipUnless(importlib.util.find_spec('dotenv'), 'python-dotenv is not installed')
     def test_dotenv_load_preserves_exported_settings(self):
         (self.path/'.env').write_text('PAYMENTS_BACKEND=link\nLLM_MODEL=fixture-model\n')
         with patch('run_night.__file__',str(self.path/'run_night.py')), patch.dict(os.environ,{'PAYMENTS_BACKEND':'mock'},clear=True):
